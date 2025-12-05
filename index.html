@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pasindu Service — Soul Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0a0f1e; --panel:#0e1530; --accent:#14f195; --accent2:#00d4ff; --accent3:#ff2e88;
+      --text:#e9f0ff; --muted:#9bb0d3; --btn:#111a38;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+      background: radial-gradient(1200px 600px at 20% 10%, #081027, #050914), var(--bg); color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+    .app{
+      width:100%; max-width:560px; border-radius:16px; overflow:hidden;
+      background:linear-gradient(180deg, rgba(14,21,48,0.9), rgba(10,15,30,0.9));
+      border:1px solid rgba(0,212,255,0.14);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55), inset 0 0 60px rgba(0,212,255,0.08);
+    }
+    .header{
+      padding:18px 18px 12px; border-bottom:1px solid rgba(0,212,255,0.12);
+      background:
+        radial-gradient(600px 120px at 80% -10%, rgba(255,46,136,0.18), transparent 60%),
+        radial-gradient(600px 120px at 10% -10%, rgba(0,212,255,0.18), transparent 60%);
+    }
+    .badge{ font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#ffec7a; display:block; margin-bottom:8px; }
+    .title{ font-weight:800; font-size:22px; color:#ff4ca2; text-shadow: 0 0 12px rgba(255,76,162,0.45); }
+    .grid{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; padding:16px; }
+    .card{
+      background: var(--panel); border:1px solid rgba(20,241,149,0.22); border-radius:12px; padding:14px;
+      box-shadow: 0 0 18px rgba(20,241,149,0.35), inset 0 0 12px rgba(0,212,255,0.25); position:relative; overflow:hidden;
+    }
+    .label{ font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+    .odd{ font-weight:800; font-size:24px; color:var(--accent); letter-spacing:0.02em; text-shadow: 0 0 10px rgba(20,241,149,0.55); }
+    .row{ display:flex; align-items:center; justify-content:space-between; margin-top:10px; }
+    .timeLabel{ font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+    .time{ font-weight:700; color:#b9d6ff; font-size:14px; text-shadow: 0 0 8px rgba(185,214,255,0.35); }
+    .controls{ padding:10px 16px 16px; display:flex; gap:12px; align-items:center; justify-content:center; }
+    .btn{
+      appearance:none; border:none; background: linear-gradient(180deg, rgba(255,46,136,0.9), rgba(255,46,136,0.7));
+      color:white; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; border-radius:12px; padding:14px 20px; width:100%;
+      box-shadow: 0 0 22px rgba(255,46,136,0.45); cursor:pointer; transition:transform .08s ease, filter .12s ease;
+    }
+    .btn[disabled]{ opacity:.65; cursor:not-allowed }
+    .signout{
+      appearance:none; border:none; background: var(--btn); color:#cfe3ff; font-weight:700; border-radius:10px; padding:12px 16px; width:45%;
+      border:1px solid rgba(0,212,255,0.18); cursor:pointer;
+    }
+    .social{ display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 16px 16px; }
+    .chip{
+      font-size:12px; color:#9fdfff; background:#0b1432; border:1px solid rgba(0,212,255,0.22); border-radius:999px; padding:8px 12px;
+      box-shadow: 0 0 12px rgba(0,212,255,0.25); cursor:pointer; user-select:none;
+    }
+    .footer{
+      padding:10px 16px 16px; display:flex; align-items:center; justify-content:space-between; color:#8fa9d9; font-size:12px;
+      border-top:1px solid rgba(0,212,255,0.12);
+    }
+    .muted{ color:#7898c8 }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <span class="badge">GROUP LINK DESCRIPTION</span>
+      <div class="title">Pasindu Service</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">odd</div>
+        <div class="odd" id="odd1">x—</div>
+        <div class="row"><div class="timeLabel">time</div><div class="time" id="time1">—:— —</div></div>
+      </div>
+      <div class="card">
+        <div class="label">odd</div>
+        <div class="odd" id="odd2">x—</div>
+        <div class="row"><div class="timeLabel">time</div><div class="time" id="time2">—:— —</div></div>
+      </div>
+      <div class="card">
+        <div class="label">odd</div>
+        <div class="odd" id="odd3">x—</div>
+        <div class="row"><div class="timeLabel">time</div><div class="time" id="time3">—:— —</div></div>
+      </div>
+      <div class="card">
+        <div class="label">odd</div>
+        <div class="odd" id="odd4">x—</div>
+        <div class="row"><div class="timeLabel">time</div><div class="time" id="time4">—:— —</div></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="generateBtn">Generate</button>
+      <button class="signout">Sign out</button>
+    </div>
+
+    <div class="social">
+      <span class="chip">Facebook</span>
+      <span class="chip">WhatsApp</span>
+      <span class="chip">YouTube</span>
+      <span class="chip">Telegram</span>
+    </div>
+
+    <div class="footer">
+      <span>v1.3 • Soul Service</span>
+      <span class="muted" id="status">Ready</span>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Seeded RNG (deterministic per time window) ----------
+    function mulberry32(seed) {
+      return function() {
+        let t = seed += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    const seededInt = (rng, min, max) => Math.floor(rng() * (max - min + 1)) + min;
+    const seededFloat = (rng, min, max, fixed = 2) => (rng() * (max - min) + min).toFixed(fixed);
+    const fmtTime = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+    // ---------- Idempotent window ----------
+    // Repeated clicks within the same window show the SAME signals.
+    const windowLengthMs = 60_000;  // 1 minute window (change if needed)
+    const appSalt = 987654321;      // global seed salt
+
+    let lastWindowId = null;
+    let lastPayload = null;
+    let isGenerating = false;
+
+    function getWindowId(now = Date.now()) {
+      return Math.floor(now / windowLengthMs);
+    }
+    function getDeterministicRNG() {
+      const winId = getWindowId();
+      const seed = winId ^ appSalt;
+      return { rng: mulberry32(seed), winId };
+    }
+
+    function getDeterministicWinRate(rng) {
+      // Stable 35%–65% in window
+      return parseFloat(seededFloat(rng, 0.35, 0.65, 2));
+    }
+
+    function buildGapPattern(rng, winRate, lastGaps) {
+      let gaps; let tries = 0;
+      do {
+        const candidate = [];
+        for (let i = 0; i < 4; i++) {
+          let gap = seededInt(rng, 3, 8); // Pasindu-style base
+
+          // MIX: sometimes extend if winRate ≥ 50%
+          if (winRate >= 0.5 && rng() > 0.5) {
+            gap += seededInt(rng, 2, 6);
+          }
+
+          // Avoid identical consecutive gaps
+          if (i > 0 && gap === candidate[i - 1]) {
+            gap += (rng() > 0.5 ? 1 : -1) * seededInt(rng, 1, 2);
+            if (gap < 2) gap = 2;
+          }
+          candidate.push(gap);
+        }
+        gaps = candidate; tries++;
+      } while (lastGaps && JSON.stringify(gaps) === JSON.stringify(lastGaps) && tries < 4);
+      return gaps;
+    }
+
+    function generateMixedSignalsDeterministic() {
+      const { rng, winId } = getDeterministicRNG();
+
+      // Same window → reuse last payload
+      if (lastWindowId === winId && lastPayload) {
+        return { payload: lastPayload, winId, reused: true };
+      }
+
+      const winRate = getDeterministicWinRate(rng);
+      const gaps = buildGapPattern(rng, winRate, lastPayload ? lastPayload.gaps : null);
+
+      const now = new Date();
+      let t = new Date(now);
+      const signals = [];
+      for (let i = 0; i < 4; i++) {
+        t.setMinutes(t.getMinutes() + gaps[i]);
+
+        // Odds shaping per index
+        let min = 8, max = 20;
+        if (i === 0) { min = 9;  max = 18; }
+        if (i === 1) { min = 10; max = 19; }
+        if (i === 2) { min = 8;  max = 17; }
+        if (i === 3) { min = 11; max = 20; }
+
+        // Slight bias when winRate high
+        if (winRate >= 0.5 && rng() > 0.6) { min += 1; max += 1; }
+
+        const odd = seededFloat(rng, min, max, 2);
+        signals.push({ odd: `x${odd}`, time: fmtTime(t), gap: gaps[i] });
+      }
+
+      const payload = { signals, gaps, winRate };
+      lastPayload = payload;
+      lastWindowId = winId;
+
+      return { payload, winId, reused: false };
+    }
+
+    function renderSignals(payload, reused) {
+      const { signals, gaps, winRate } = payload;
+      document.getElementById('odd1').textContent = signals[0].odd;
+      document.getElementById('time1').textContent = signals[0].time;
+
+      document.getElementById('odd2').textContent = signals[1].odd;
+      document.getElementById('time2').textContent = signals[1].time;
+
+      document.getElementById('odd3').textContent = signals[2].odd;
+      document.getElementById('time3').textContent = signals[2].time;
+
+      document.getElementById('odd4').textContent = signals[3].odd;
+      document.getElementById('time4').textContent = signals[3].time;
+
+      const status = document.getElementById('status');
+      const lockMsg = reused ? '• locked (same window)' : '• fresh';
+      status.textContent = `Generated ${lockMsg} • 1x win ≈ ${Math.round(winRate * 100)}% • gaps: ${gaps.map(g => g + 'm').join(' • ')}`;
+    }
+
+    async function generateAndRender() {
+      if (isGenerating) return;
+      isGenerating = true;
+
+      const btn = document.getElementById('generateBtn');
+      btn.setAttribute('disabled', 'true');
+
+      await new Promise(r => setTimeout(r, 150));
+
+      const { payload, reused } = generateMixedSignalsDeterministic();
+      renderSignals(payload, reused);
+
+      btn.removeAttribute('disabled');
+      isGenerating = false;
+    }
+
+    // Initial render
+    generateAndRender();
+
+    // Bind
+    document.getElementById('generateBtn').addEventListener('click', generateAndRender);
+  </script>
+</body>
+</html>
